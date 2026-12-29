@@ -1,0 +1,12 @@
+name: Advent of Code Unit Tests
+on: push
+jobs:
+  RunUnitTests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v6.1.0
+      - name: Run Unit Tests
+        run: dotnet test

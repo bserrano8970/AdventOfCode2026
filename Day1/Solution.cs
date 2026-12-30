@@ -3,11 +3,9 @@ namespace AdventOfCode2026.Day1;
 public class Solution
 {
     private const int MIN_NUM_ENTRIES_REQ = 3;
-    private string[] lines { get; set; }
     private int[] sortedFreq { get; set; }
     public Solution(string[] lines)
     {
-        this.lines = lines;
         var idToFreq = InitializeEntryArray(1024);
         foreach (var line in lines)
         {

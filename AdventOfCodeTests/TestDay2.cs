@@ -4,37 +4,38 @@ namespace AdventOfCodeTests;
 public sealed class TestDay2
 {
     [TestMethod]
-    public void TestPartOne()
+    [DataRow("obbvb", 16)]
+    [DataRow("roygbv", 11)]
+    [DataRow("vbgyor", 30)]
+    [DataRow("vvvvvv", 35)]
+    public void TestPartOne(string input, int expected)
     {
         var partOne = new AdventOfCode2026.Day2.Solution();
-        var expectedResults = new Dictionary<string, int> { { "obbvb", 16 }, { "roygbv", 11 }, { "vbgyor", 30 }, { "vvvvvv", 35 } };
-        foreach (var (line, expectedTraverse) in expectedResults)
         {
-            foreach (var c in line)
+            foreach (var c in input)
             {
                 partOne.Traverse(c);
             }
 
-            Assert.AreEqual(expectedTraverse, partOne.TotalTraverseLength);
+            Assert.AreEqual(expected, partOne.TotalTraverseLength);
             partOne.Reset();
         }
     }
 
     [TestMethod]
-    public void TestPartTwo()
+    [DataRow("rybryb", 32)]
+    [DataRow("vrvbvg", 33)]
+    [DataRow("groovyyoyo", 55)]
+    [DataRow("roygbvroygbvroygbv", 103)]
+    public void TestPartTwo(string input, int expected)
     {
         var partTwo = new AdventOfCode2026.Day2.Solution();
-        var expectedResults = new Dictionary<string, int> { { "rybryb", 32 }, { "vrvbvg", 33 }, { "groovyyoyo", 55 }, { "roygbvroygbvroygbv", 103 } };
-        foreach (var (line, expectedTraverse) in expectedResults)
+        foreach (var c in input)
         {
-            foreach (var c in line)
-            {
-                partTwo.CountWP(c);
-            }
-
-            partTwo.TraverseCounted();
-            Assert.AreEqual(expectedTraverse, partTwo.TotalTraverseLength);
-            partTwo.Reset();
+            partTwo.CountWP(c);
         }
+
+        partTwo.TraverseCounted();
+        Assert.AreEqual(expected, partTwo.TotalTraverseLength);
     }
 }
